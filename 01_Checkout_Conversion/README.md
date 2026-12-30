@@ -53,39 +53,6 @@ The project will generate reproducible **synthetic** checkout event logs, includ
 
 Events may include `checkout_started`, `payment_completed` and `order_cancelled`. Payment and cancellation windows will be anchored to checkout entry. The event generator should allow realistic random variation instead of forcing exactly the expected number of conversions.
 
-## Planned analysis
-
-1. Validate experiment assignment and perform SRM diagnostics.
-2. Run repeated A/A simulations to verify false-positive behavior.
-3. Generate user-level and event-level checkout data with a fixed random seed.
-4. Calculate metrics in SQL and independently verify them in Python.
-5. Estimate the difference in conversion rates, a confidence interval and a two-sided hypothesis test.
-6. Evaluate guardrails and segment-level robustness without post-hoc cherry-picking.
-7. Translate the statistical results into a product decision: ship, iterate or stop.
-
-## Repository layout (planned)
-
-```text
-01_Checkout_Conversion/
-├── README.md
-├── checkout_ab_test.ipynb       # To be added
-├── src/
-│   └── generate_data.py         # To be added
-├── sql/
-│   └── metrics.sql              # To be added
-├── figures/                     # To be added
-└── business_report.md           # To be added
-```
-
-## Current progress
-
-- [x] Define the checkout business problem and experiment variants.
-- [x] Specify core metrics, null hypothesis, baseline, MDE, alpha and power.
-- [x] Calculate initial sample size: 14,855 per group.
-- [ ] Generate synthetic user and event data.
-- [ ] Validate randomization and run A/A checks.
-- [ ] Implement SQL metrics and statistical analysis.
-- [ ] Produce graphs, results and the final product recommendation.
 
 ## Limitations
 
